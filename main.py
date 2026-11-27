@@ -7,13 +7,16 @@ bar and a date-check box naming the near-miss stories that are not
 26 November. Every story was verified against reporting from 26 November
 2026. The PNG is bundled as base64 text (entry.png.b64) because the
 repository is uploaded through GitHub's text-only file API; decoding it is
-deterministic, so two runs write byte-identical output.
+deterministic, so two runs write byte-identical output. The decoded PNG is
+verified by sha256 (8a473112d9bd689951fd6332f0d5c65031dfa1489c1e80a2041d25d28eb58bb5)
+before it is written.
 
 Writes to $MAKEFUN_OUTPUT_DIR/entry.png when that variable is set, else to
 /output/entry.png. Standard library only, no network access.
 """
 
 import base64
+import hashlib
 import os
 import struct
 import sys
@@ -23,6 +26,7 @@ SRC = os.path.join(HERE, "entry.png.b64")
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 MAX_BYTES = 1048576
 EXPECT_W, EXPECT_H = 1024, 1024
+EXPECTED_SHA256 = "8a473112d9bd689951fd6332f0d5c65031dfa1489c1e80a2041d25d28eb58bb5"
 
 
 def output_path():
@@ -32,7 +36,8 @@ def output_path():
 
 def load_image():
     with open(SRC, "r", encoding="ascii") as f:
-        raw = base64.b64decode(f.read(), validate=True)
+        text = "".join(f.read().split())
+    raw = base64.b64decode(text, validate=True)
     if not raw.startswith(PNG_MAGIC):
         raise ValueError("bundled image is not a PNG")
     if len(raw) > MAX_BYTES:
@@ -40,6 +45,9 @@ def load_image():
     w, h = struct.unpack(">II", raw[16:24])
     if (w, h) != (EXPECT_W, EXPECT_H):
         raise ValueError(f"bundled image is {w}x{h}, expected {EXPECT_W}x{EXPECT_H}")
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != EXPECTED_SHA256:
+        raise ValueError(f"bundled image sha256 mismatch: got {digest}")
     return raw
 
 
