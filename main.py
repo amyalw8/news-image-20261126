@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Entry for make.fun bounty "Sum up 26 November's world news in one image" (v2).
+"""Entry for make.fun bounty "Sum up 26 November's world news in one image" (v3).
 
-The v2 image is a newspaper infographic drawn in code: 36 dated stories
+The v3 image is a newspaper infographic drawn in code: 36 dated stories
 across 10 regions, 13 drawn scenes, a KPI strip, a UTC timeline, a region
 bar and a date-check box naming the near-miss stories that are not
 26 November. Every story was verified against reporting from 26 November
-2026. The PNG is bundled as base64 text (entry.png.b64) because the
-repository is uploaded through GitHub's text-only file API; decoding it is
-deterministic, so two runs write byte-identical output. The decoded PNG is
-verified by sha256 (8a473112d9bd689951fd6332f0d5c65031dfa1489c1e80a2041d25d28eb58bb5)
+2026. v3 fixes the chess scene (the clock now shows the sourced 0:06,
+six seconds to spare on move 40, and the score chip the sourced 1.5-1.5,
+replacing a duplicated unsourced 1:32) and redraws the Riyadh port scene
+for legibility. The PNG is bundled as base64 text (entry.png.b64) because
+the repository is uploaded through GitHub's text-only file API; decoding
+it is deterministic, so two runs write byte-identical output. The decoded
+PNG is verified by sha256 (3b6db7f8cb727ac1aea0827f0bcd26542b74a3c91b96f5133fd848f1c31b9a13)
 before it is written.
 
 Writes to $MAKEFUN_OUTPUT_DIR/entry.png when that variable is set, else to
@@ -26,7 +29,7 @@ SRC = os.path.join(HERE, "entry.png.b64")
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 MAX_BYTES = 1048576
 EXPECT_W, EXPECT_H = 1024, 1024
-EXPECTED_SHA256 = "8a473112d9bd689951fd6332f0d5c65031dfa1489c1e80a2041d25d28eb58bb5"
+EXPECTED_SHA256 = "3b6db7f8cb727ac1aea0827f0bcd26542b74a3c91b96f5133fd848f1c31b9a13"
 
 
 def output_path():
