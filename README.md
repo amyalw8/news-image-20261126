@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/news-image-20261126/amyalw8/news-image-20261126/rank.svg)](https://make.fun/bounty/news-image-20261126/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
 [![reward](https://make.fun/badge/news-image-20261126/amyalw8/news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261126)
 
-A program that reproduces THE WORLD IN ONE IMAGE, a newspaper front page summing up 26 November 2026's world news in a single image: the Macy's Thanksgiving parade postponed for the first time ever, Trump telling Putin to pull back military aggression in Europe, India marking 18 years since the 26/11 Mumbai attacks, Gukesh and Sindarov drawing a 60-move marathon in Game 3, and the Cairo tanker-fire driver detained with the death toll confirmed at 31.
+A program that reproduces THE WORLD IN ONE DAY, a newspaper infographic summing up Thursday 26 November 2026 in a single image: 36 dated stories across 10 regions — a storm grounding Macy's 100th parade, Trump telling Putin to pull back, India marking 18 years since 26/11, a 60-move draw in Game 3 of the world chess title, and a Cairo tanker fire that killed 31 — with 13 scenes drawn in code, a KPI strip, a UTC timeline, a region bar, and a date-check box naming the near-miss stories that are not 26 November. Every story was verified against reporting from 26 November 2026.
 
 ## Run it
 
